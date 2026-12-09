@@ -6,4 +6,8 @@ import { createScheduler, normalizeConfig, createMcpServer } from "free-search-c
 const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const cfg = normalizeConfig({});
 const scheduler = createScheduler({ env: process.env });
-await createMcpServer({ scheduler, cfg, fetchToolName: "free_fetch", searchToolName: "free_search", serverInfo: { name: "free-mcp-search", version } }).serve();
+// Tool names are overridable per-host via env (small-model ergonomics, e.g. short names in plugin contexts).
+const searchToolName = process.env.FS_TOOL_SEARCH || "free_search";
+const fetchToolName = process.env.FS_TOOL_FETCH || "free_fetch";
+const probeToolName = process.env.FS_TOOL_PROBE || "free_search_test";
+await createMcpServer({ scheduler, cfg, fetchToolName, searchToolName, probeToolName, serverInfo: { name: "free-mcp-search", version } }).serve();
