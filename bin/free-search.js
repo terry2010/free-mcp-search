@@ -6,4 +6,4 @@ import { createScheduler, normalizeConfig, createMcpServer } from "free-search-c
 const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const cfg = normalizeConfig({});
 const scheduler = createScheduler({ env: process.env });
-await createMcpServer({ scheduler, cfg, fetchToolName: "free_fetch", serverInfo: { name: "free-mcp-search", version } }).serve();
+await createMcpServer({ scheduler, cfg, fetchToolName: "free_fetch", searchToolName: "free_search", serverInfo: { name: "free-mcp-search", version } }).serve();

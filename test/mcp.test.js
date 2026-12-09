@@ -58,17 +58,17 @@ test("initialize handshake carries package identity free-mcp-search", async () =
   });
 }, 15000);
 
-test("tools/list exposes web_search and free_search_test", async () => {
+test("tools/list exposes free_search and free_search_test", async () => {
   await session(async (send) => {
     const res = await send({ jsonrpc: "2.0", id: 2, method: "tools/list" });
     const names = res.result.tools.map((t) => t.name);
-    assert.deepEqual(names.sort(), ["free_fetch", "free_search_test", "web_search"]);
+    assert.deepEqual(names.sort(), ["free_fetch", "free_search", "free_search_test"]);
   });
 }, 15000);
 
-test("web_search end-to-end against mock engine endpoints", async () => {
+test("free_search end-to-end against mock engine endpoints", async () => {
   await session(async (send) => {
-    const res = await send({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "web_search", arguments: { query: "opencode", engine: "bing" } } });
+    const res = await send({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "free_search", arguments: { query: "opencode", engine: "bing" } } });
     assert.match(res.result.content[0].text, /example\.(com|org)/);
   });
 }, 30000);

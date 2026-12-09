@@ -22,7 +22,7 @@ Point your MCP host at it:
 { "mcpServers": { "free-mcp-search": { "command": "npx", "args": ["-y", "free-mcp-search"] } } }
 ```
 
-Tools exposed: `web_search` (search with fallback or fan-out), `free_fetch` (fetch a page as clean markdown) and `free_search_test` (live engine health probe).
+Tools exposed: `free_search` (search with fallback or fan-out), `free_fetch` (fetch a page as clean markdown) and `free_search_test` (live engine health probe).
 
 ## Why it exists
 
