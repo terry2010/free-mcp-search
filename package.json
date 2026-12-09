@@ -35,7 +35,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "free-search-core": "^0.2.3"
+    "free-search-core": "^0.2.4"
   },
   "repository": {
     "type": "git",
