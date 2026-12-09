@@ -1,7 +1,7 @@
 {
   "name": "free-mcp-search",
   "version": "0.4.2",
-  "description": "Free MCP search server — keyless multi-engine web search tools for AI coding agents, no keys no accounts",
+  "description": "Free MCP search server \u2014 keyless multi-engine web search tools for AI coding agents, no keys no accounts",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -44,6 +44,10 @@
   "homepage": "https://github.com/terry2010/free-mcp-search",
   "bugs": "https://github.com/terry2010/free-mcp-search/issues",
   "scripts": {
-    "test": "node --test test/mcp.test.js"
-  }
+    "test": "node --test test/mcp.test.js",
+    "prepack": "npm install --no-audit --no-fund --silent"
+  },
+  "bundleDependencies": [
+    "free-search-core"
+  ]
 }
