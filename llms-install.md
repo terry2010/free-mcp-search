@@ -2,6 +2,8 @@
 
 You are an AI agent asked to install free-mcp-search — a keyless multi-engine web search MCP server. Follow these steps exactly — they are tested to work autonomously.
 
+> **Canonical note:** `@free-search/mcp` is the family's canonical MCP shell — all family plugins reference it. Install this unscoped alias only when the user's config or request specifically names `free-mcp-search`; for new configs prefer `@free-search/mcp` (identical `free_*` tools).
+
 ## What you are installing
 
 free-mcp-search gives an MCP host three tools — `free_search`, `free_fetch`, `free_search_test` — keyless web search across 25 engines with automatic fallback. No API keys are needed. The only requirement is Node.js (for `npx`).

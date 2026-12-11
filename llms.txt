@@ -1,6 +1,6 @@
 # free-mcp-search
 
-> Free MCP search server — keyless multi-engine web search tools for AI coding agents, no keys no accounts. Part of the free-search family. This is the family's main MCP shell — most host plugins wrap it.
+> Free MCP search server — keyless multi-engine web search tools for AI coding agents, no keys no accounts. **Unscoped alias** — the canonical MCP shell is `@free-search/mcp` (all family plugins reference it); identical `free_*` tools. Part of the free-search family.
 
 In plain words: this package lets you (or your AI agent) search the web for free over MCP. It uses 25 search engines that don't require sign-up, automatically avoids the ones that are failing right now, and can query several at once to cross-check answers.
 
@@ -21,15 +21,15 @@ In plain words: this package lets you (or your AI agent) search the web for free
 - 25 keyless engines; engines that soft-block or rate-limit cool down automatically
 - Zero runtime dependencies beyond free-search-core (bundled in the tarball); Node.js >= 20
 - Fan-out merges duplicate URLs and ranks results seen by multiple engines first
-- **Bin name collision**: this package's executable is `free-search` and starts the MCP server. The `free-search` npm package's bin of the same name is CLI-first — if both are installed globally, last install wins on PATH. `npx -y <package>` host configs are unaffected. For terminal CLI use `npm i -g free-search`; for MCP hosting use this package.
+- **Bin name collision**: this package's executable is `free-search` and starts the MCP server. The `free-search` npm package's bin of the same name is CLI-first — if both are installed globally, last install wins on PATH. `npx -y <package>` host configs are unaffected. For terminal CLI use `npm i -g free-search`; for MCP hosting prefer the canonical `@free-search/mcp`.
 
 ## The family — one engine layer, many ways to use it
 
-**This repo** — `free-mcp-search` on npm: the main MCP shell.
+**This repo** — `free-mcp-search` on npm: unscoped alias of the canonical MCP shell (identical `free_*` tools).
 
 **More npm packages** (all keyless, all MIT):
 
-- MCP servers: `@free-search/mcp`, `@websearch/mcp` (sibling shells); `free-search` flagship also serves MCP via `--mcp`
+- MCP servers: `@free-search/mcp` (**canonical** — all family plugins reference it), `@websearch/mcp` (`web_*` names); `free-search` flagship also serves MCP via `--mcp`
 - Terminal CLIs: `free-search`, `free-search-cli`, `free-web-search`, `@websearch/cli` (bin `websearch`)
 - Native plugins (in-process tools, no MCP): `kilo-free-search` (Kilo), `opencode-free-search` (opencode), `pi-free-search` (`pi install npm:pi-free-search -l`)
 - Library: `free-search-core` on npm — the shared engine chain; for developers embedding search

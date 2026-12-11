@@ -1,7 +1,7 @@
 {
   "name": "free-mcp-search",
-  "version": "0.4.16",
-  "description": "Free MCP search server — keyless multi-engine web search tools for AI coding agents, no keys no accounts",
+  "version": "0.5.0",
+  "description": "Unscoped-alias MCP search server of the free-search family — keyless multi-engine web search tools for AI coding agents, no keys no accounts. Canonical package: @free-search/mcp",
   "type": "module",
   "license": "MIT",
   "bin": {

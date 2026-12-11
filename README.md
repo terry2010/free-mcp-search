@@ -8,7 +8,7 @@
 
 Free MCP search server — keyless multi-engine web search tools for AI coding agents, no keys no accounts.
 
-Part of the [free-search](https://github.com/terry2010/free-search) family — the same keyless multi-engine engine chain, packaged under this name. This is the **main MCP shell**: most host plugins in the family wrap this package.
+Part of the [free-search](https://github.com/terry2010/free-search) family — the same keyless multi-engine engine chain, packaged under this name. **Unscoped alias**: the canonical MCP shell is [`@free-search/mcp`](https://www.npmjs.com/package/@free-search/mcp) — all family plugins reference it; this package serves identical `free_*` tools for configs that already point here. Siblings release in lockstep.
 
 ## Works with every agent host
 
@@ -85,8 +85,8 @@ No. All 25 engines are keyless — no signup, no credit card, nothing to rotate.
 **How is this different from the search built into my AI host?**
 Built-in search is usually a single backend that rate-limits or region-blocks silently. This server chains 25 engines with failure-aware fallback and adds consensus fan-out that ranks URLs corroborated by multiple independent engines.
 
-**`free-search` vs `free-mcp-search` — which package do I want?**
-`free-mcp-search` (this one) is the dedicated MCP shell — install it when an AI host will spawn it. `free-search` is the flagship CLI that *also* serves MCP via `--mcp`. Both wrap the same engine core; pick by how you invoke it. See the bin note above if you install both globally.
+**`free-search` vs `free-mcp-search` vs `@free-search/mcp` — which package do I want?**
+`@free-search/mcp` is the **canonical MCP shell** — all family plugins reference it; pick it for new MCP host configs. `free-mcp-search` (this one) is the unscoped alias with identical `free_*` tools — use it only if a config already points there. `free-search` is the flagship CLI that *also* serves MCP via `--mcp`. For a terminal CLI use `npm i -g free-search`. See the bin note above if you install globally.
 
 **Does it work behind a corporate proxy or in restricted networks?**
 Yes — engine traffic honors `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY` including lowercase variants. No extra configuration needed.
@@ -98,11 +98,11 @@ Breaking news (consensus fan-out structurally favors established pages) and guar
 
 One engine layer, many ways to use it — pick yours:
 
-**This repo** — `free-mcp-search` on npm: the main MCP shell. **Most host plugins in the family wrap this package.**
+**This repo** — `free-mcp-search` on npm: **unscoped alias** of the canonical MCP shell — identical `free_*` tools.
 
 **More npm packages** (all keyless, all MIT):
 
-- **MCP servers** — `@free-search/mcp`, `@websearch/mcp` (siblings of this shell); `free-search` flagship also serves MCP via `--mcp`
+- **MCP servers** — `@free-search/mcp` (**canonical** — all family plugins reference it), `@websearch/mcp` (sibling with `web_*` names); `free-search` flagship also serves MCP via `--mcp`
 - **Terminal CLIs** — `free-search`, `free-search-cli`, `free-web-search`, `@websearch/cli` (bin `websearch`)
 - **Native plugins** — `kilo-free-search` (Kilo), `opencode-free-search` (opencode editor), `pi-free-search` (pi agent: `pi install npm:pi-free-search -l`)
 - **[free-search-core](https://github.com/terry2010/free-search-core)** — the shared engine library everything here is built on: 25 search engines, zero dependencies, zero API keys. For developers embedding search in their own tools.
