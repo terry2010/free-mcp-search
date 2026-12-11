@@ -8,7 +8,7 @@
 
 Free MCP search server — keyless multi-engine web search tools for AI coding agents, no keys no accounts.
 
-Part of the [free-search](https://github.com/terry2010/free-search) family — the same keyless multi-engine engine chain, packaged under this name.
+Part of the [free-search](https://github.com/terry2010/free-search) family — the same keyless multi-engine engine chain, packaged under this name. This is the **main MCP shell**: most host plugins in the family wrap this package.
 
 ## Works with every agent host
 
@@ -17,12 +17,15 @@ One MCP server, every harness. Dedicated zero-approval plugins exist for most ho
 | Host | Install |
 |---|---|
 | Claude Code | `claude plugin marketplace add terry2010/claude-free-search` |
-| Cursor / Antigravity / Kilo / Mistral Vibe / Cline / JetBrains Junie / Warp | see the `terry2010/<host>-free-search` repos on GitHub |
+| Codex / Grok | same marketplace — `terry2010/claude-free-search` serves all three |
 | Copilot CLI | `copilot plugin install terry2010/copilot-free-search` |
-| Codex | `~/.codex/config.toml` `[mcp_servers]` — command `npx`, args `["-y", "free-mcp-search"]` |
-| Any other MCP host | stdio: `npx -y free-mcp-search` |
+| Cursor / Kilo / Junie / Cline / Vibe | see the `terry2010/<host>-free-search` repos on GitHub |
+| opencode / pi | `opencode-free-search` / `pi-free-search` on npm |
+| Any other MCP host | stdio config below |
 
 Zero keys, zero accounts, works with any model — including local and non-US models that hosted search tools abandon.
+
+*(The `antigravity-free-search` and `warp-free-search` repos exist but are frozen — zero-investment side products.)*
 
 ## Install
 
@@ -30,11 +33,11 @@ Zero keys, zero accounts, works with any model — including local and non-US mo
 npm install -g free-mcp-search
 ```
 
-## Use
+Global install is optional — MCP hosts can also run it straight from the registry with `npx -y free-mcp-search`, no install step.
 
-```bash
-free-search          # starts the stdio MCP server (meant for MCP host configuration)
-```
+> **Bin name note:** this package's executable is named `free-search` and starts the **MCP server** (it is meant to be spawned by an MCP host, not typed interactively). The flagship [`free-search`](https://www.npmjs.com/package/free-search) package ships a `free-search` bin of the same name that is **CLI-first** — if you install both globally, whichever was installed last owns the `free-search` command on your PATH. Host configs using `npx -y <package>` are unaffected because npx resolves the package's own bin. For terminal search use `npm i -g free-search`; for MCP hosting use this package (or its siblings).
+
+## Use
 
 Point your MCP host at it:
 
@@ -42,23 +45,71 @@ Point your MCP host at it:
 { "mcpServers": { "free-mcp-search": { "command": "npx", "args": ["-y", "free-mcp-search"] } } }
 ```
 
-Tools exposed: `free_search` (search with fallback or fan-out), `free_fetch` (fetch a page as clean markdown) and `free_search_test` (live engine health probe).
+Tools exposed: `free_search` (search with fallback or fan-out), `free_fetch` (fetch a page as clean markdown) and `free_search_test` (live engine health probe). Tool names are env-overridable via `FS_TOOL_SEARCH`/`FS_TOOL_FETCH`/`FS_TOOL_PROBE` — host plugins use this to serve bare `search`/`fetch`/`probe` names for small models.
+
+Debug logging (off by default, local JSONL only, never visible to the model):
+
+```bash
+free-search log on|off|status
+```
 
 ## Why it exists
 
 - **Zero API keys, zero accounts** — every engine in the chain is free and anonymous
 - **Failure-aware fallback** — soft-blocked or rate-limited engines cool down automatically, the chain reorders itself
 - **25 engines** — Bing, DuckDuckGo, Baidu-family, independent indexes and more
-- **Consensus fan-out** — `--all` queries engines in parallel and ranks URLs seen by multiple engines higher
+- **Consensus fan-out** — `engine: "all"` queries engines in parallel and ranks URLs seen by multiple engines higher
+- **Proxy-aware** — engine traffic honors `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY` including lowercase variants; required in CN-style networks, zero extra configuration
+
+## Example — what `free_search` returns
+
+Consensus fan-out (`engine: "all"`) output:
+
+```
+Fan-out: 32 unique results
+1. Some result title [bing,duckduckgo] https://example.com/page
+2. Another title [bing] https://example.org/other
+...
+bing: 14 ok
+duckduckgo: 11 ok
+brave: failed
+```
+
+URLs corroborated by multiple engines rank first; the trailer reports per-engine health.
+
+## FAQ
+
+**Does it need an API key or account?**
+No. All 25 engines are keyless — no signup, no credit card, nothing to rotate. Optional engine keys only widen coverage.
+
+**How is this different from the search built into my AI host?**
+Built-in search is usually a single backend that rate-limits or region-blocks silently. This server chains 25 engines with failure-aware fallback and adds consensus fan-out that ranks URLs corroborated by multiple independent engines.
+
+**`free-search` vs `free-mcp-search` — which package do I want?**
+`free-mcp-search` (this one) is the dedicated MCP shell — install it when an AI host will spawn it. `free-search` is the flagship CLI that *also* serves MCP via `--mcp`. Both wrap the same engine core; pick by how you invoke it. See the bin note above if you install both globally.
+
+**Does it work behind a corporate proxy or in restricted networks?**
+Yes — engine traffic honors `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY` including lowercase variants. No extra configuration needed.
+
+**What is it bad at?**
+Breaking news (consensus fan-out structurally favors established pages) and guaranteed-volume workloads (keyless engines rate-limit; paid APIs win on hard queries).
 
 ## Family
 
-- [free-search](https://www.npmjs.com/package/free-search) — flagship CLI + MCP server
-- [free-search-core](https://www.npmjs.com/package/free-search-core) — the engine chain library everything here is built on
-- [opencode-free-search](https://www.npmjs.com/package/opencode-free-search) — opencode plugin
-- [pi-free-search](https://www.npmjs.com/package/pi-free-search) — pi coding agent extension
+One engine layer, many ways to use it — pick yours:
 
-Sibling packages sharing the same engine chain: installing more than one is fine — overlapping command names resolve to the same implementation.
+**This repo** — `free-mcp-search` on npm: the main MCP shell. **Most host plugins in the family wrap this package.**
+
+**More npm packages** (all keyless, all MIT):
+
+- **MCP servers** — `@free-search/mcp`, `@websearch/mcp` (siblings of this shell); `free-search` flagship also serves MCP via `--mcp`
+- **Terminal CLIs** — `free-search`, `free-search-cli`, `free-web-search`, `@websearch/cli` (bin `websearch`)
+- **Native plugins** — `kilo-free-search` (Kilo), `opencode-free-search` (opencode editor), `pi-free-search` (pi agent: `pi install npm:pi-free-search -l`)
+- **[free-search-core](https://github.com/terry2010/free-search-core)** — the shared engine library everything here is built on: 25 search engines, zero dependencies, zero API keys. For developers embedding search in their own tools.
+
+**Host plugin repos** on github.com/terry2010: `claude-free-search` (Claude Code plugin, also serves Codex and Grok marketplaces), `copilot-free-search`, `junie-free-search`, `cline-free-search`, `cursor-free-search`, `vibe-free-search`.
+
+Sibling packages sharing the same engine chain: installing more than one is fine.
 
 ## License
 
