@@ -1,7 +1,7 @@
 {
   "name": "free-mcp-search",
-  "version": "0.4.11",
-  "description": "Free MCP search server \u2014 keyless multi-engine web search tools for AI coding agents, no keys no accounts",
+  "version": "0.4.12",
+  "description": "Free MCP search server — keyless multi-engine web search tools for AI coding agents, no keys no accounts",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -35,7 +35,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "free-search-core": "0.2.10"
+    "free-search-core": "0.2.12"
   },
   "repository": {
     "type": "git",

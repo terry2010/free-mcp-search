@@ -35,7 +35,7 @@ const cfg = normalizeConfig({});
 const scheduler = createScheduler({ env: process.env });
 logEvent("server-start", { pid: process.pid, version });
 // Tool names are overridable per-host via env (small-model ergonomics, e.g. short names in plugin contexts).
-const searchToolName = process.env.FS_TOOL_SEARCH || "search";
-const fetchToolName = process.env.FS_TOOL_FETCH || "fetch";
-const probeToolName = process.env.FS_TOOL_PROBE || "probe";
+const searchToolName = process.env.FS_TOOL_SEARCH || "free_search";
+const fetchToolName = process.env.FS_TOOL_FETCH || "free_fetch";
+const probeToolName = process.env.FS_TOOL_PROBE || "free_search_test";
 await createMcpServer({ scheduler, cfg, fetchToolName, searchToolName, probeToolName, serverInfo: { name: "free-mcp-search", version } }).serve();
